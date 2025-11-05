@@ -1,4 +1,7 @@
 import "./App.css";
+import Todo from "./todo";
+import Food from "./food";
+import StudentProgressionForm from "./studentProgression";
 
 // function always capital letter start
 // html attributes camel case
@@ -6,9 +9,64 @@ import "./App.css";
 function App() {
   // const [count, setCount] = useState(0)
 
+  const time = 50;
+
   return (
     <>
       <h1>Introduction to React</h1>
+
+      <StudentProgressionForm
+        courseName="IPL"
+        gradeResult="A+"
+        marksResult="90"
+        passCourse={true}
+      ></StudentProgressionForm>
+
+      <StudentProgressionForm
+        courseName="DLC"
+        gradeResult="A+"
+        marksResult="90"
+        passCourse={true}
+      ></StudentProgressionForm>
+
+      <StudentProgressionForm
+        courseName="JAVA"
+        gradeResult="A"
+        marksResult="90"
+        passCourse={true}
+      ></StudentProgressionForm>
+
+      <StudentProgressionForm
+        courseName="OOP2"
+        gradeResult="F"
+        marksResult="90"
+        passCourse={false}
+      ></StudentProgressionForm>
+
+      <StudentProgressionForm
+        courseName="Device LAB"
+        gradeResult="I"
+        marksResult="90"
+        passCourse={false}
+      ></StudentProgressionForm>
+
+      <StudentProgressionForm
+        courseName="English"
+        gradeResult="F"
+        marksResult="90"
+        passCourse={false}
+      ></StudentProgressionForm>
+
+      <Todo task="Learn React" isDone={true} time={time}></Todo>
+      <Todo task="Learn JavaScript" isDone={false}></Todo>
+      <Todo task="Learn C++" isDone={true} time={time}></Todo>
+      <Todo task="Node JS" isDone={false}></Todo>
+
+      <Food foodmenu="Fired Rice" isHungry={true}></Food>
+      <Food foodmenu="Mutton Rice" isHungry={true}></Food>
+      <Food otherTask="Sleeping" isHungry={false}></Food>
+      <Food otherTask="Play Football" isHungry={false}></Food>
+
       <Person></Person>
       <Sports></Sports>
       <Pet></Pet>
@@ -217,7 +275,7 @@ function Books({ name, isbn, author, vol }) {
         padding: "10px",
         border: "3px solid yellowgreen",
         borderRadius: "20px",
-        textAlign: "left"
+        textAlign: "left",
       }}
     >
       <h2
