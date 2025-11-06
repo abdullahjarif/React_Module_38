@@ -58,9 +58,9 @@ function App() {
       ></StudentProgressionForm>
 
       <Todo task="Learn React" isDone={true} time={time}></Todo>
+      <Todo task="Learn C++" isDone={true}></Todo>
       <Todo task="Learn JavaScript" isDone={false}></Todo>
-      <Todo task="Learn C++" isDone={true} time={time}></Todo>
-      <Todo task="Node JS" isDone={false}></Todo>
+      <Todo task="Revise Node JS" isDone={false}></Todo>
 
       <Food foodmenu="Fired Rice" isHungry={true}></Food>
       <Food foodmenu="Mutton Rice" isHungry={true}></Food>
