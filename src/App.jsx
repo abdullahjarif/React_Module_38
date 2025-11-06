@@ -3,10 +3,65 @@ import Todo from "./todo";
 import Food from "./food";
 import StudentProgressionForm from "./studentProgression";
 
+import CSstudent from "./csStudent";
+import MobileDevices from "./mobile_devices";
+import StudentsRegister from "./studentsRegistration";
+import Library from "./library";
+
 // function always capital letter start
 // html attributes camel case
 
 function App() {
+  // for object
+
+  const scienceBooks = [
+    { book_id: 1, book_name: "Physics", price: "450" },
+    { book_id: 2, book_name: "Chemistry", price: "400" },
+    { book_id: 3, book_name: "Higher Math", price: "350" },
+    { book_id: 4, book_name: "Biology", price: "550" },
+    { book_id: 5, book_name: "English Grammer", price: "750" }
+  ];
+
+
+
+  const studentsRegistration = [
+    {
+      id: 1,
+      name: "Jarif",
+      enrolledCourse: "Java",
+      tutionFee: "16500",
+    },
+    {
+      id: 2,
+      name: "Arif",
+      enrolledCourse: "C++",
+      tutionFee: "16500",
+    },
+    {
+      id: 3,
+      name: "Abdullah",
+      enrolledCourse: "OOP2",
+      tutionFee: "16500",
+    },
+    {
+      id: 4,
+      name: "Abir",
+      enrolledCourse: "Digital Logic Circuit",
+      tutionFee: "16500",
+    },
+  ];
+
+  const csStudents = ["Jarif", "Arif", "Abdullah", "Kabil", "Abul", "Kabul"];
+
+  const mobileDevices = [
+    "Samsung",
+    "Huwai",
+    "Shawmi",
+    "Realme",
+    "Iphone",
+    "Itel",
+  ];
+
   // const [count, setCount] = useState(0)
 
   const time = 50;
@@ -15,58 +70,67 @@ function App() {
     <>
       <h1>Introduction to React</h1>
 
+      <Library address="Saied Nagar, Dhaka 1212" scienceBooks = {scienceBooks}></Library>
+
+      {studentsRegistration.map((studentReg) => (
+        <StudentsRegister
+          key={studentReg.id}
+          studentReg={studentReg}
+        ></StudentsRegister>
+      ))}
+
+      {csStudents.map((csStudent) => (
+        <CSstudent csStudent={csStudent}></CSstudent>
+      ))}
+
+      {mobileDevices.map((mobileDevice) => (
+        <MobileDevices mobileDevice={mobileDevice}></MobileDevices>
+      ))}
+
       <StudentProgressionForm
         courseName="IPL"
         gradeResult="A+"
         marksResult="90"
         passCourse={true}
       ></StudentProgressionForm>
-
       <StudentProgressionForm
         courseName="DLC"
         gradeResult="A+"
         marksResult="90"
         passCourse={true}
       ></StudentProgressionForm>
-
       <StudentProgressionForm
         courseName="JAVA"
         gradeResult="A"
         marksResult="90"
         passCourse={true}
       ></StudentProgressionForm>
-
       <StudentProgressionForm
         courseName="OOP2"
         gradeResult="F"
         marksResult="90"
         passCourse={false}
       ></StudentProgressionForm>
-
       <StudentProgressionForm
         courseName="Device LAB"
         gradeResult="I"
         marksResult="90"
         passCourse={false}
       ></StudentProgressionForm>
-
       <StudentProgressionForm
         courseName="English"
         gradeResult="F"
         marksResult="90"
         passCourse={false}
       ></StudentProgressionForm>
-
       <Todo task="Learn React" isDone={true} time={time}></Todo>
       <Todo task="Learn C++" isDone={true}></Todo>
       <Todo task="Learn JavaScript" isDone={false}></Todo>
       <Todo task="Revise Node JS" isDone={false}></Todo>
-
       <Food foodmenu="Fired Rice" isHungry={true}></Food>
       <Food foodmenu="Mutton Rice" isHungry={true}></Food>
       <Food otherTask="Sleeping" isHungry={false}></Food>
       <Food otherTask="Play Football" isHungry={false}></Food>
-
       <Person></Person>
       <Sports></Sports>
       <Pet></Pet>
@@ -75,7 +139,6 @@ function App() {
       <Developer name="Abdullah Jarif" language="React JS"></Developer>
       <Developer name="Mustakim Jarif" language="Python Dev"></Developer>
       <Developer name="Papon Karmakar" language="Core JS"></Developer>
-
       <Device
         type="Laptop"
         name="Asus Vivobook"
@@ -94,7 +157,6 @@ function App() {
         model="Samsung S25"
         storage="8gb 512gb"
       ></Device>
-
       <Course
         name="JavaScript"
         creditHours="14 weeks"
@@ -115,7 +177,6 @@ function App() {
         creditHours="14 weeks"
         examTime="2 hours"
       ></Course>
-
       <Books name="Horror" isbn="25-2506" author="Kazi Nazrul" vol="1"></Books>
       <Books
         name="Romantic"
